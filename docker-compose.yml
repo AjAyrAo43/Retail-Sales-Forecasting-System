@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  # ======================================================
+  # FastAPI Backend
+  # ======================================================
+  api:
+    image: ajayrao43/rossmann-api:latest
+    container_name: rossmann-api
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    networks:
+      - rossmann-network
+
+  # ======================================================
+  # Streamlit Frontend
+  # ======================================================
+  streamlit:
+    image: ajayrao43/rossmann-streamlit:latest
+    container_name: rossmann-streamlit
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:8000/predict
+    depends_on:
+      - api
+    restart: unless-stopped
+    networks:
+      - rossmann-network
+
+networks:
+  rossmann-network:
+    driver: bridge

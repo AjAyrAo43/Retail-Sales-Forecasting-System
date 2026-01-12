@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rossmann Sales Predictor</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>📊 Rossmann Sales Prediction</h1>
+            <p class="subtitle">Predict daily store sales using ML models</p>
+            <div class="api-status" id="api-status">
+                <span class="status-dot"></span>
+                <span>Checking API...</span>
+            </div>
+        </div>
+
+        <div class="model-info">
+            <span class="model-badge">🤖 Using XGBoost Model</span>
+            <input type="hidden" id="model" value="xgb">
+        </div>
+
+        <form id="predict-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>🏪 Store ID</label>
+                    <input type="number" id="Store" value="1" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>📅 Date</label>
+                    <input type="date" id="Date" value="2015-07-31" required>
+                </div>
+
+                <div class="form-group">
+                    <label>📍 Competition Distance (m)</label>
+                    <input type="number" id="CompetitionDistance" value="1270" required>
+                </div>
+
+                <div class="form-group">
+                    <label>📆 Competition Open Month</label>
+                    <select id="CompetitionOpenSinceMonth"></select>
+                </div>
+
+                <div class="form-group">
+                    <label>📆 Competition Open Year</label>
+                    <input type="number" id="CompetitionOpenSinceYear" value="2008" required>
+                </div>
+
+                <div class="form-group">
+                    <label>🎯 Promo Active</label>
+                    <select id="Promo">
+                        <option value="1">✅ Yes</option>
+                        <option value="0">❌ No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>🎯 Promo2 Active</label>
+                    <select id="Promo2">
+                        <option value="1">✅ Yes</option>
+                        <option value="0">❌ No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>📅 Promo2 Since Week</label>
+                    <input type="number" id="Promo2SinceWeek" value="13" min="1" max="52">
+                </div>
+
+                <div class="form-group">
+                    <label>📅 Promo2 Since Year</label>
+                    <input type="number" id="Promo2SinceYear" value="2010">
+                </div>
+
+                <div class="form-group">
+                    <label>🎉 State Holiday</label>
+                    <select id="StateHoliday">
+                        <option value="0">🏢 None</option>
+                        <option value="a">🎉 Public</option>
+                        <option value="b">🐰 Easter</option>
+                        <option value="c">🎄 Christmas</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>🎒 School Holiday</label>
+                    <select id="SchoolHoliday">
+                        <option value="1">✅ Yes</option>
+                        <option value="0">❌ No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>🏬 Store Type</label>
+                    <select id="StoreType">
+                        <option value="a">Type A</option>
+                        <option value="b">Type B</option>
+                        <option value="c">Type C</option>
+                        <option value="d">Type D</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>📦 Assortment</label>
+                    <select id="Assortment">
+                        <option value="a">Basic</option>
+                        <option value="b">Extra</option>
+                        <option value="c">Extended</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">
+                <span class="btn-text">🔮 Predict Sales</span>
+                <span class="btn-loading" style="display:none;">⏳ Predicting...</span>
+            </button>
+        </form>
+
+        <div id="result" class="result-box"></div>
+    </div>
+
+    <footer>
+        <p>Rossmann Sales Prediction • <a href="http://localhost:8000/docs" target="_blank">API Docs</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,56 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.venv/
+.env
+
+# Data files (large)
+*.csv
+train.csv
+test.csv
+store.csv
+benchmark.csv
+xgboost.csv
+xgboost_optimized.csv
+
+# Notebooks
+*.ipynb
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Temp files
+tempCodeRunnerFile.py
+*.tmp
+*.temp
+
+# Logs
+logs/
+*.log
+
+# Web frontend (not needed in Docker)
+index.html
+script.js
+style.css
+
+# Documentation
+README.md
+*.md
+
+# Docker
+Dockerfile*
+docker-compose.yml
+.dockerignore
